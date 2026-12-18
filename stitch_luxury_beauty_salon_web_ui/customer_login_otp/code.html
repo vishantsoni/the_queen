@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login — The Queen Salon &amp; Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rose-gold': '#C59D7C',
+        'warm-ivory': '#FAF8F5',
+        'warm-border': '#EAE4DC',
+        'deep-charcoal': '#1E1E1E',
+        'matte-black': '#121212',
+        'crisp-ivory': '#FAF9F6',
+        'royal-border': '#E8E2D5',
+        'antique-gold': '#B8934A',
+        'champagne-gold': '#D4B572',
+        'royal-text': '#1A1A1A',
+        'ivory-text': '#F5F2EB',
+        'warning': '#C87D20',
+        'on-warning': '#282828',
+        'warning-container': '#FFF4E5',
+        'on-warning-container': '#7A4500',
+        'admin-bg': '#F6F4EF',
+        'danger': '#B9382C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDECEC',
+        'on-danger-container': '#7A1C14',
+        'accent': '#C59D7C',
+        'on-accent': '#1E1E1E',
+        'accent-container': '#FFEEE2',
+        'on-accent-container': '#452A12',
+        'accent-text': '#78583B',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#F4FFF6',
+        'on-success-container': '#005236',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#1E1E1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEEE2',
+        'light-on-primary-container': '#2C1602',
+        'light-secondary': '#78583B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F6DECD',
+        'light-on-secondary-container': '#25190E',
+        'light-surface': '#FAF8F5',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-container-low': '#FEFCF9',
+        'light-surface-container': '#F6F0E8',
+        'light-surface-container-high': '#EAE4DC',
+        'light-on-surface': '#1E1E1E',
+        'light-on-surface-variant': '#5E5E5C',
+        'light-outline': '#949089',
+        'light-outline-variant': '#EAE4DC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'royal': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'royal-display': ['44px', { lineHeight: '52px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'royal-display-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'royal-headline': ['32px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'royal-subhead': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-crisp-ivory text-royal-text font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Obsidian Editorial Panel -->
+    <section class="lg:col-span-6 relative bg-matte-black text-ivory-text flex flex-col justify-between p-gutter-xl lg:p-14 overflow-hidden min-h-[420px] lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <img src="images/image_1.png" alt="The Queen Salon &amp; Studio interior" class="absolute inset-0 w-full h-full object-cover opacity-35">
+      <div class="absolute inset-0 bg-gradient-to-b from-matte-black/85 via-matte-black/65 to-matte-black/95"></div>
+
+      <!-- Top Back Link & Brand Header -->
+      <div class="relative z-10 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-xs text-ivory-text/80 hover:text-champagne-gold font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Studio</span>
+        </a>
+        <span class="font-label text-label-sm uppercase tracking-widest text-champagne-gold border border-antique-gold/40 px-3 py-1 rounded-full">
+          Member Sanctuary
+        </span>
+      </div>
+
+      <!-- Centerpiece Dark Logo & Quote -->
+      <div class="relative z-10 my-auto py-10 flex flex-col items-start gap-gutter-lg max-w-lg">
+        <div class="flex items-center gap-gutter-md">
+          <img src="images/image_2.png" alt="The Queen Salon &amp; Studio Gold Lotus Logo" class="h-24 w-24 object-contain rounded-lg border border-antique-gold/40 bg-matte-black/80 p-1">
+          <div>
+            <p class="font-royal text-royal-subhead text-champagne-gold tracking-wider uppercase">The Queen</p>
+            <p class="font-label text-label-md text-ivory-text/80 tracking-widest uppercase">Salon &amp; Studio · By Bhoomika Sharma</p>
+          </div>
+        </div>
+
+        <div class="w-20 h-px bg-antique-gold/60"></div>
+
+        <blockquote class="font-headline italic text-headline-md lg:text-headline-lg text-ivory-text leading-snug">
+          “True luxury is unhurried care—where every ritual is tailored to your radiance.”
+        </blockquote>
+        <p class="font-body text-body-md text-ivory-text/75">
+          Sign in with your registered mobile number to manage appointments, track bridal &amp; beauty package sittings, and download GST invoices.
+        </p>
+      </div>
+
+      <!-- Bottom Studio Credentials -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-antique-gold/25 text-ivory-text/70 font-label text-label-sm">
+        <span>Hair · Beauty · Bridal</span>
+        <span>Bandra West &amp; Juhu Suites</span>
+      </div>
+    </section>
+
+    <!-- Right Ivory Auth Card Panel -->
+    <section class="lg:col-span-6 bg-crisp-ivory flex flex-col justify-center items-center p-gutter-xl lg:p-16">
+      <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+        <!-- Card -->
+        <div class="bg-light-surface-card border border-royal-border rounded-lg shadow-md p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase tracking-widest text-accent-text">Client Access</span>
+            <h1 class="font-royal text-royal-headline text-royal-text">Welcome Back</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Enter your 10-digit mobile number for instant OTP sign-in.
+            </p>
+          </div>
+
+          <div class="h-px bg-royal-border"></div>
+
+          <!-- Step 1: Mobile Number Form -->
+          <form id="phoneForm" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-royal-text font-semibold">Mobile Number</span>
+              <div class="flex items-center rounded-lg border border-royal-border bg-crisp-ivory focus-within:border-antique-gold focus-within:ring-1 focus-within:ring-antique-gold overflow-hidden">
+                <span class="px-3.5 py-3 bg-light-surface-container border-r border-royal-border font-body text-body-md font-semibold text-royal-text tabular-nums select-none">+91</span>
+                <input id="phoneInput" type="tel" maxlength="10" value="98204 51290" placeholder="98204 51290" class="w-full border-0 bg-transparent px-3.5 py-3 font-body text-body-lg text-royal-text tabular-nums focus:ring-0" required>
+              </div>
+            </label>
+
+            <button id="sendOtpBtn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-lg bg-antique-gold hover:bg-champagne-gold text-matte-black font-label text-label-lg font-semibold shadow-sm transition-colors">
+              <span>Send OTP</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <!-- Step 2: 6-Digit OTP Verification State -->
+          <div id="otpSection" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-royal-border">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs text-on-success-container bg-success-container px-2.5 py-1 rounded-full font-label text-label-sm font-medium">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+                <span>OTP Sent to +91 98204 51290</span>
+              </div>
+              <button id="resendBtn" type="button" class="font-label text-label-sm text-accent-text hover:text-royal-text underline">
+                Resend in <span id="timerCount" class="tabular-nums">28s</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="otp-1" class="font-label text-label-md text-royal-text font-semibold">Enter 6-Digit Verification Code</label>
+              <div class="grid grid-cols-6 gap-2">
+                <input id="otp-1" type="text" inputmode="numeric" maxlength="1" value="4" aria-label="OTP digit 1" class="otp-box h-12 text-center rounded-lg border border-antique-gold bg-crisp-ivory font-body text-title-lg font-semibold text-royal-text tabular-nums focus:border-matte-black focus:ring-1 focus:ring-antique-gold">
+                <input type="text" inputmode="numeric" maxlength="1" value="8" aria-label="OTP digit 2" class="otp-box h-12 text-center rounded-lg border border-antique-gold bg-crisp-ivory font-body text-title-lg font-semibold text-royal-text tabular-nums focus:border-matte-black focus:ring-1 focus:ring-antique-gold">
+                <input type="text" inputmode="numeric" maxlength="1" value="2" aria-label="OTP digit 3" class="otp-box h-12 text-center rounded-lg border border-antique-gold bg-crisp-ivory font-body text-title-lg font-semibold text-royal-text tabular-nums focus:border-matte-black focus:ring-1 focus:ring-antique-gold">
+                <input type="text" inputmode="numeric" maxlength="1" value="9" aria-label="OTP digit 4" class="otp-box h-12 text-center rounded-lg border border-royal-border bg-crisp-ivory font-body text-title-lg font-semibold text-royal-text tabular-nums focus:border-matte-black focus:ring-1 focus:ring-antique-gold">
+                <input type="text" inputmode="numeric" maxlength="1" value="1" aria-label="OTP digit 5" class="otp-box h-12 text-center rounded-lg border border-royal-border bg-crisp-ivory font-body text-title-lg font-semibold text-royal-text tabular-nums focus:border-matte-black focus:ring-1 focus:ring-antique-gold">
+                <input type="text" inputmode="numeric" maxlength="1" value="6" aria-label="OTP digit 6" class="otp-box h-12 text-center rounded-lg border border-royal-border bg-crisp-ivory font-body text-title-lg font-semibold text-royal-text tabular-nums focus:border-matte-black focus:ring-1 focus:ring-antique-gold">
+              </div>
+            </div>
+
+            <a href="../profile/CustomerDashboard.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-lg bg-matte-black hover:bg-royal-text text-ivory-text font-label text-label-lg font-semibold shadow-sm transition-colors">
+              <span class="material-symbols-outlined text-body-lg text-champagne-gold" aria-hidden="true">lock_open</span>
+              <span>Verify &amp; Continue to Dashboard</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Subtle Affiliate Partner Link -->
+        <div class="bg-light-surface-card border border-royal-border rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-accent-text" aria-hidden="true">handshake</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Looking to earn commissions?</span>
+          </div>
+          <a href="../affiliate/AffiliateLanding.html" class="font-label text-label-md font-semibold text-royal-text hover:text-accent-text underline underline-offset-4 whitespace-nowrap">
+            Register as Affiliate Partner
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const otpSection = document.getElementById('otpSection');
+    const otpBoxes = document.querySelectorAll('.otp-box');
+
+    sendOtpBtn.addEventListener('click', () => {
+      otpSection.classList.add('ring-1', 'ring-antique-gold/50', 'rounded-lg', 'p-3');
+      otpBoxes[0].focus();
+    });
+
+    otpBoxes.forEach((box, idx) => {
+      box.addEventListener('input', () => {
+        if (box.value.length === 1 && idx < otpBoxes.length - 1) {
+          otpBoxes[idx + 1].focus();
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

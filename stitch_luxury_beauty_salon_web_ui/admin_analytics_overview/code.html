@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; Overview — The Queen Salon &amp; Studio Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'rose-gold': '#C59D7C',
+        'warm-ivory': '#FAF8F5',
+        'warm-border': '#EAE4DC',
+        'deep-charcoal': '#1E1E1E',
+        'matte-black': '#121212',
+        'crisp-ivory': '#FAF9F6',
+        'royal-border': '#E8E2D5',
+        'antique-gold': '#B8934A',
+        'champagne-gold': '#D4B572',
+        'royal-text': '#1A1A1A',
+        'ivory-text': '#F5F2EB',
+        'warning': '#C87D20',
+        'on-warning': '#282828',
+        'warning-container': '#FFF4E5',
+        'on-warning-container': '#7A4500',
+        'admin-bg': '#F6F4EF',
+        'danger': '#B9382C',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FDECEC',
+        'on-danger-container': '#7A1C14',
+        'accent': '#C59D7C',
+        'on-accent': '#1E1E1E',
+        'accent-container': '#FFEEE2',
+        'on-accent-container': '#452A12',
+        'accent-text': '#78583B',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#F4FFF6',
+        'on-success-container': '#005236',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#1E1E1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEEE2',
+        'light-on-primary-container': '#2C1602',
+        'light-secondary': '#78583B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F6DECD',
+        'light-on-secondary-container': '#25190E',
+        'light-surface': '#FAF8F5',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-container-low': '#FEFCF9',
+        'light-surface-container': '#F6F0E8',
+        'light-surface-container-high': '#EAE4DC',
+        'light-on-surface': '#1E1E1E',
+        'light-on-surface-variant': '#5E5E5C',
+        'light-outline': '#949089',
+        'light-outline-variant': '#EAE4DC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'royal': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'royal-display': ['44px', { lineHeight: '52px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'royal-display-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'royal-headline': ['32px', { lineHeight: '40px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'royal-subhead': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-admin-bg text-royal-text font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Left Obsidian Sidebar -->
+  <aside class="w-64 shrink-0 bg-matte-black text-ivory-text min-h-[1024px] hidden lg:flex flex-col border-r border-antique-gold/25" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="px-5 py-5 border-b border-antique-gold/20 flex items-center gap-3">
+      <img src="images/image_1.png" alt="The Queen logo" class="h-11 w-11 object-contain rounded-sm border border-antique-gold/40">
+      <div>
+        <p class="font-royal text-title-md text-champagne-gold leading-tight tracking-wider">THE QUEEN</p>
+        <p class="font-label text-label-sm text-ivory-text/70">Super Admin</p>
+      </div>
+    </div>
+
+    <nav aria-label="Admin navigation" class="flex-1 px-3 py-4 flex flex-col gap-1 overflow-y-auto">
+      <a href="../admin-dashboard/AnalyticsDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm bg-champagne-gold/15 text-champagne-gold border-l-2 border-champagne-gold font-label text-label-md font-semibold">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="../admin-queue/WalkInQueue.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-ivory-text/75 hover:text-ivory-text hover:bg-light-surface-card/5 font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">groups</span>
+        <span>Walk-in Queue</span>
+      </a>
+      <a href="../admin-calendar/AppointmentCalendar.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-ivory-text/75 hover:text-ivory-text hover:bg-light-surface-card/5 font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">calendar_month</span>
+        <span>Calendar</span>
+      </a>
+      <a href="../admin-pos/POSBilling.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-ivory-text/75 hover:text-ivory-text hover:bg-light-surface-card/5 font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">point_of_sale</span>
+        <span>POS Billing</span>
+      </a>
+      <a href="../admin-packages/PackageBuilder.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-ivory-text/75 hover:text-ivory-text hover:bg-light-surface-card/5 font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">loyalty</span>
+        <span>Packages</span>
+      </a>
+      <a href="../admin-staff/StaffSalesReport.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-ivory-text/75 hover:text-ivory-text hover:bg-light-surface-card/5 font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">badge</span>
+        <span>Staff &amp; Sales</span>
+      </a>
+      <a href="../profile/CustomerDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-ivory-text/75 hover:text-ivory-text hover:bg-light-surface-card/5 font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">person</span>
+        <span>Clients</span>
+      </a>
+      <a href="../admin-offers/OffersAffiliatesManager.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-ivory-text/75 hover:text-ivory-text hover:bg-light-surface-card/5 font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">sell</span>
+        <span>Offers &amp; Coupons</span>
+      </a>
+      <a href="../admin-offers/OffersAffiliatesManager.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-ivory-text/75 hover:text-ivory-text hover:bg-light-surface-card/5 font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">handshake</span>
+        <span>Affiliates</span>
+      </a>
+      <a href="../admin-cms/WebsiteCMS.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-ivory-text/75 hover:text-ivory-text hover:bg-light-surface-card/5 font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">web</span>
+        <span>Website CMS</span>
+      </a>
+      <a href="../admin-cms/WebsiteCMS.html" class="flex items-center gap-3 px-3 py-2.5 rounded-sm text-ivory-text/75 hover:text-ivory-text hover:bg-light-surface-card/5 font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-antique-gold/20 text-ivory-text/70 font-label text-label-sm flex items-center justify-between">
+      <span>Bandra West Suite</span>
+      <span class="w-2 h-2 rounded-full bg-success"></span>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header + Date Filter -->
+    <header class="bg-light-surface-card border-b border-royal-border px-gutter-xl py-4 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <span class="font-label text-label-sm uppercase tracking-widest text-accent-text">Executive Intelligence</span>
+        <h1 class="font-royal text-royal-subhead text-royal-text">Analytics &amp; Overview Dashboard</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="inline-flex rounded-sm bg-admin-bg p-1 border border-royal-border" role="group" aria-label="Date range filter">
+          <button type="button" class="px-3.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-royal-text font-label text-label-sm font-medium">Today</button>
+          <button type="button" class="px-3.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-royal-text font-label text-label-sm font-medium">This Week</button>
+          <button type="button" class="px-3.5 py-1.5 rounded-sm bg-matte-black text-champagne-gold font-label text-label-sm font-semibold">This Month</button>
+        </div>
+        <a href="../admin-pos/POSBilling.html" class="px-gutter-md py-2 rounded-sm bg-antique-gold hover:bg-champagne-gold text-matte-black font-label text-label-md font-semibold shadow-sm transition-colors">
+          Open POS
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Row 1: 4 KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg">
+        <div class="bg-light-surface-card border border-royal-border rounded-md p-gutter-lg flex flex-col gap-1.5 shadow-sm">
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-label text-label-md">Total Revenue</span>
+            <span class="material-symbols-outlined text-accent-text" aria-hidden="true">payments</span>
+          </div>
+          <p class="font-title text-headline-md text-royal-text tabular-nums">₹8,42,600</p>
+          <span class="self-start px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm font-semibold">+14.2% vs last month</span>
+        </div>
+
+        <div class="bg-light-surface-card border border-royal-border rounded-md p-gutter-lg flex flex-col gap-1.5 shadow-sm">
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-label text-label-md">Total Bookings</span>
+            <span class="material-symbols-outlined text-accent-text" aria-hidden="true">event_available</span>
+          </div>
+          <p class="font-title text-headline-md text-royal-text tabular-nums">318</p>
+          <span class="font-label text-label-sm text-light-on-surface-variant">24 Bridal · 294 Studio</span>
+        </div>
+
+        <div class="bg-light-surface-card border border-royal-border rounded-md p-gutter-lg flex flex-col gap-1.5 shadow-sm">
+          <div class="flex items-center justify-between text-light-on-surface-variant">
+            <span class="font-label text-label-md">Walk-in vs Online</span>
+            <span class="material-symbols-outlined text-accent-text" aria-hidden="true">swap_horiz</span>
+          </div>
+          <p class="font-title text-headline-md text-royal-text tabular-nums">34% / 66%</p>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">108 Walk-in · 210 Online</span>
+        </div>
+
+        <div class="bg-matte-black text-ivory-text border border-antique-gold/40 rounded-md p-gutter-lg flex flex-col gap-1.5 shadow-sm">
+          <div class="flex items-center justify-between text-champagne-gold">
+            <span class="font-label text-label-md">Avg Bill Value</span>
+            <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+          </div>
+          <p class="font-title text-headline-md text-champagne-gold tabular-nums">₹2,650</p>
+          <span class="font-label text-label-sm text-ivory-text/75">+₹240 ticket uplift</span>
+        </div>
+      </section>
+
+      <!-- Row 2: Two Charts Side by Side -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- (a) Lead Source Breakdown -->
+        <div class="lg:col-span-6 bg-light-surface-card border border-royal-border rounded-md p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-title text-title-lg text-royal-text">Lead Source Breakdown</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Revenue contribution by acquisition channel</p>
+            </div>
+            <span class="font-label text-label-sm text-accent-text font-semibold tabular-nums">₹8.42L Total</span>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1">
+                <span class="text-royal-text">Website Direct</span>
+                <span class="font-semibold tabular-nums">₹2,86,480 (34%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-admin-bg overflow-hidden">
+                <div class="h-full bg-matte-black rounded-full" style="width: 34%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1">
+                <span class="text-royal-text">Affiliate Partners</span>
+                <span class="font-semibold tabular-nums">₹1,85,370 (22%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-admin-bg overflow-hidden">
+                <div class="h-full bg-antique-gold rounded-full" style="width: 22%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1">
+                <span class="text-royal-text">Walk-in</span>
+                <span class="font-semibold tabular-nums">₹1,51,670 (18%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-admin-bg overflow-hidden">
+                <div class="h-full bg-champagne-gold rounded-full" style="width: 18%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1">
+                <span class="text-royal-text">Instagram</span>
+                <span class="font-semibold tabular-nums">₹1,01,110 (12%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-admin-bg overflow-hidden">
+                <div class="h-full bg-success rounded-full" style="width: 12%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1">
+                <span class="text-royal-text">Google Maps</span>
+                <span class="font-semibold tabular-nums">₹75,830 (9%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-admin-bg overflow-hidden">
+                <div class="h-full bg-accent rounded-full" style="width: 9%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-label text-label-sm mb-1">
+                <span class="text-royal-text">Client Referral</span>
+                <span class="font-semibold tabular-nums">₹42,140 (5%)</span>
+              </div>
+              <div class="h-2.5 rounded-full bg-admin-bg overflow-hidden">
+                <div class="h-full bg-light-secondary rounded-full" style="width: 5%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (b) Peak Hours & Days Bar Chart -->
+        <div class="lg:col-span-6 bg-light-surface-card border border-royal-border rounded-md p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-title text-title-lg text-royal-text">Peak Hours &amp; Days</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Busiest studio occupancy windows</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm font-semibold">Peak: Sat 12–4 PM</span>
+          </div>
+
+          <div class="flex-1 flex items-end justify-between gap-3 pt-6 pb-2 border-b border-royal-border min-h-[210px]">
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">28</span>
+              <div class="w-full max-w-[40px] bg-royal-border rounded-t-sm" style="height: 56px;"></div>
+              <span class="font-label text-label-sm text-royal-text">Mon</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">34</span>
+              <div class="w-full max-w-[40px] bg-royal-border rounded-t-sm" style="height: 70px;"></div>
+              <span class="font-label text-label-sm text-royal-text">Tue</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">41</span>
+              <div class="w-full max-w-[40px] bg-champagne-gold/70 rounded-t-sm" style="height: 88px;"></div>
+              <span class="font-label text-label-sm text-royal-text">Wed</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">46</span>
+              <div class="w-full max-w-[40px] bg-champagne-gold/85 rounded-t-sm" style="height: 102px;"></div>
+              <span class="font-label text-label-sm text-royal-text">Thu</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="font-label text-label-sm text-royal-text font-semibold tabular-nums">58</span>
+              <div class="w-full max-w-[40px] bg-antique-gold rounded-t-sm" style="height: 130px;"></div>
+              <span class="font-label text-label-sm text-royal-text font-semibold">Fri</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="font-label text-label-sm text-royal-text font-bold tabular-nums">68</span>
+              <div class="w-full max-w-[40px] bg-matte-black rounded-t-sm border-t-4 border-champagne-gold" style="height: 155px;"></div>
+              <span class="font-label text-label-sm text-royal-text font-bold">Sat</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2">
+              <span class="font-label text-label-sm text-royal-text font-semibold tabular-nums">43</span>
+              <div class="w-full max-w-[40px] bg-antique-gold/80 rounded-t-sm" style="height: 94px;"></div>
+              <span class="font-label text-label-sm text-royal-text">Sun</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+            <span>Top Time Slot: <strong class="text-royal-text">12:00 PM – 04:00 PM</strong></span>
+            <span>Avg Chair Utilization: <strong class="text-on-success-container tabular-nums">84%</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 3: Staff Sales Leaderboard + New vs Repeat Clients -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Staff Sales Leaderboard -->
+        <div class="lg:col-span-8 bg-light-surface-card border border-royal-border rounded-md p-gutter-xl flex flex-col gap-gutter-md shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-royal-text">Staff Sales Leaderboard</h2>
+            <a href="../admin-staff/StaffSalesReport.html" class="font-label text-label-sm text-accent-text hover:text-royal-text font-semibold">View Full Staff Report →</a>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-royal-border font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">
+                  <th class="py-2.5 pr-3">Rank</th>
+                  <th class="py-2.5 px-3">Staff Name</th>
+                  <th class="py-2.5 px-3">Services Done</th>
+                  <th class="py-2.5 px-3">Monthly Revenue</th>
+                  <th class="py-2.5 pl-3">Gold Target Progress</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-royal-border font-body text-body-md">
+                <tr>
+                  <td class="py-3 pr-3 font-bold text-accent-text tabular-nums">#1</td>
+                  <td class="py-3 px-3 font-semibold text-royal-text">Meera Kapoor</td>
+                  <td class="py-3 px-3 tabular-nums">78</td>
+                  <td class="py-3 px-3 font-semibold tabular-nums">₹2,64,500</td>
+                  <td class="py-3 pl-3 w-48">
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 h-2 rounded-full bg-admin-bg overflow-hidden">
+                        <div class="h-full bg-antique-gold rounded-full" style="width: 92%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm font-semibold tabular-nums">92%</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-bold text-royal-text tabular-nums">#2</td>
+                  <td class="py-3 px-3 font-semibold text-royal-text">Kavya Nair</td>
+                  <td class="py-3 px-3 tabular-nums">64</td>
+                  <td class="py-3 px-3 font-semibold tabular-nums">₹2,18,000</td>
+                  <td class="py-3 pl-3 w-48">
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 h-2 rounded-full bg-admin-bg overflow-hidden">
+                        <div class="h-full bg-antique-gold rounded-full" style="width: 84%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm font-semibold tabular-nums">84%</span>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-3 font-bold text-royal-text tabular-nums">#3</td>
+                  <td class="py-3 px-3 font-semibold text-royal-text">Aarav Sharma</td>
+                  <td class="py-3 px-3 tabular-nums">71</td>
+                  <td class="py-3 px-3 font-semibold tabular-nums">₹1,94,200</td>
+                  <td class="py-3 pl-3 w-48">
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 h-2 rounded-full bg-admin-bg overflow-hidden">
+                        <div class="h-full bg-antique-gold rounded-full" style="width: 78%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm font-semibold tabular-nums">78%</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- New vs Repeat Clients -->
+        <div class="lg:col-span-4 bg-light-surface-card border border-royal-border rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-md shadow-sm">
+          <div>
+            <h2 class="font-title text-title-lg text-royal-text">New vs Repeat Clients</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Client retention health this month</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="p-4 rounded-sm bg-admin-bg border border-royal-border">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Repeat Clients</span>
+              <p class="font-title text-headline-md text-on-success-container tabular-nums mt-1">68%</p>
+              <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">216 visits</span>
+            </div>
+            <div class="p-4 rounded-sm bg-admin-bg border border-royal-border">
+              <span class="font-label text-label-sm text-light-on-surface-variant">New Clients</span>
+              <p class="font-title text-headline-md text-royal-text tabular-nums mt-1">32%</p>
+              <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">102 visits</span>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-sm bg-success-container text-on-success-container font-body text-body-sm">
+            Package holders return <strong>3.2x</strong> more frequently than single-visit guests.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
